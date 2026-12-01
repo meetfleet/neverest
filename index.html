@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>neverest</title>
+  <!-- Raster fallbacks: Safari ignores an SVG apple-touch-icon and falls back to a
+       screenshot of the page, so an installed app needs a real PNG. Regenerate
+       these from the brand icon with `node scripts/generate-icons.mjs`. -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+  <!-- Listed after the PNG: browsers that use the last usable icon keep the SVG
+       for the tab. -->
+  <link rel="icon" type="image/svg+xml" href="/brand.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#0a090d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="neverest" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Icon font subset to the glyphs this app renders. Keep `icon_names` in sync
+       with the sources: src/materialSymbolsSubset.test.mjs fails when a source
+       names a glyph this list is missing, because a missing glyph does not draw
+       a box — the ligature never forms and the element renders the literal word. -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=add,adjust,ads_click,air,airline_seat_recline_normal,align_horizontal_left,align_horizontal_right,anchor,arrow_downward,arrow_drop_down,arrow_forward,arrow_left,arrow_right,arrow_upward,block,bolt,brush,bug_report,cable,category,change_history,chevron_left,chevron_right,circle,close,close_fullscreen,cloud,contrast,cyclone,dark_mode,delete,directions,directions_boat,directions_bus,directions_car,directions_walk,dns,downhill_skiing,draw,earthquake,east,eco,egg_alt,emergency_home,factory,filter_list,flag,flare,flight,foggy,fort,gps_off,grid_on,handyman,history,home,hourglass_empty,label,landscape,layers,layers_clear,light_mode,local_fire_department,location_city,location_off,location_on,map,military_tech,more_horiz,movie,my_location,navigation,newspaper,normal,on,open_in_full,palette,partly_cloudy_day,pause,pedal_bike,pentagon,pest_control,pets,photo_camera,play_arrow,public,question_mark,radar,radio,radio_button_checked,radio_button_unchecked,rainy,raven,restart_alt,right_panel_close,right_panel_open,rocket_launch,satellite_alt,schedule,science,search,set_meal,settings,settings_input_antenna,show_chart,skip_next,skip_previous,star,streetview,sunny,thermostat,thunderstorm,timeline,traffic,train,travel_explore,tune,tv,umbrella,upload_file,videocam,view_in_ar,visibility,visibility_off,warning,water,water_drop,waves,weather_snowy,zoom_in_map" rel="stylesheet" />
+</head>
+<body>
+  <div class="gev-view" data-gev-view="scene-chrome"></div>
+  <div class="gev-view" data-gev-view="cockpit"></div>
+  <div class="gev-view" data-gev-view="display-controls"></div>
+  <div class="gev-view" data-gev-view="command-dock"></div>
+  <div class="gev-view" data-gev-view="layer-panels"></div>
+  <div class="gev-view" data-gev-view="context"></div>
+  <div class="gev-view" data-gev-view="welcome"></div>
+  <div class="gev-view" data-gev-view="provider-settings"></div>
+  <!-- Intelligence HUD Overlay -->
+  <div class="gev-view" data-gev-view="intel-hud"></div>
+  <div id="gev-stories-host" class="gev-view" data-gev-view="stories"></div>
+
+  <!-- Loading screen -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <span class="loader-logo" aria-hidden="true">
+        <svg viewBox="-4 -4 582 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="loader-peak"><path d="M141.381 0C145.799 6.59689e-05 149.381 3.5819 149.381 8V159.495H110.479V112.256C110.479 107.838 106.898 104.256 102.479 104.256H54.3564C51.5285 104.256 48.9105 105.749 47.4707 108.183L17.1162 159.495H0V107.958C0 103.54 3.58172 99.958 8 99.958H39.5918C42.4499 99.958 45.0914 98.4332 46.5205 95.958L99.6123 4C101.041 1.52505 103.682 0 106.54 0H141.381Z"/></clipPath>
+          </defs>
+          <g id="neverest-brand">
+            <!-- The peak fills from its base as the world loads (--loader-progress),
+                 its outline traced first and then circled while work continues. -->
+            <g clip-path="url(#loader-peak)">
+              <rect class="loader-mark-ghost" width="150" height="160"/>
+              <rect class="loader-mark-rise" width="150" height="160"/>
+              <rect class="loader-mark-level" y="-1.25" width="150" height="2.5"/>
+            </g>
+            <path class="loader-mark-outline" pathLength="1" d="M141.381 0C145.799 6.59689e-05 149.381 3.5819 149.381 8V159.495H110.479V112.256C110.479 107.838 106.898 104.256 102.479 104.256H54.3564C51.5285 104.256 48.9105 105.749 47.4707 108.183L17.1162 159.495H0V107.958C0 103.54 3.58172 99.958 8 99.958H39.5918C42.4499 99.958 45.0914 98.4332 46.5205 95.958L99.6123 4C101.041 1.52505 103.682 0 106.54 0H141.381Z"/>
+            <path class="loader-mark-runner" pathLength="1" d="M141.381 0C145.799 6.59689e-05 149.381 3.5819 149.381 8V159.495H110.479V112.256C110.479 107.838 106.898 104.256 102.479 104.256H54.3564C51.5285 104.256 48.9105 105.749 47.4707 108.183L17.1162 159.495H0V107.958C0 103.54 3.58172 99.958 8 99.958H39.5918C42.4499 99.958 45.0914 98.4332 46.5205 95.958L99.6123 4C101.041 1.52505 103.682 0 106.54 0H141.381Z"/>
+          </g>
+          <g id="neverest-typo">
+            <path class="neverest-char" style="--char-i: 0" d="M204.422 66.2478H213.222V73.0478H213.622C215.022 70.6478 217.156 68.6478 220.022 67.0478C222.956 65.4478 225.989 64.6478 229.122 64.6478C235.122 64.6478 239.722 66.3812 242.922 69.8478C246.189 73.2478 247.822 78.1145 247.822 84.4478V115.248H238.622V85.0478C238.422 77.0478 234.389 73.0478 226.522 73.0478C222.856 73.0478 219.789 74.5478 217.322 77.5478C214.856 80.4812 213.622 84.0145 213.622 88.1478V115.248H204.422V66.2478Z" fill="white"/>
+            <path class="neverest-char" style="--char-i: 1" d="M280.622 116.848C273.422 116.848 267.488 114.381 262.822 109.448C258.155 104.514 255.822 98.2812 255.822 90.7478C255.822 83.2812 258.088 77.0812 262.622 72.1478C267.155 67.1478 272.955 64.6478 280.022 64.6478C287.288 64.6478 293.055 67.0145 297.322 71.7478C301.655 76.4145 303.822 82.9812 303.822 91.4478L303.722 92.4478H265.222C265.355 97.2478 266.955 101.115 270.022 104.048C273.088 106.981 276.755 108.448 281.022 108.448C286.888 108.448 291.488 105.515 294.822 99.6478L303.022 103.648C300.822 107.781 297.755 111.014 293.822 113.348C289.955 115.681 285.555 116.848 280.622 116.848ZM265.922 84.8478H294.022C293.755 81.4478 292.355 78.6478 289.822 76.4478C287.355 74.1812 284.022 73.0478 279.822 73.0478C276.355 73.0478 273.355 74.1145 270.822 76.2478C268.355 78.3812 266.722 81.2478 265.922 84.8478Z" fill="white"/>
+            <path class="neverest-char" style="--char-i: 2" d="M335.058 115.248H325.858L306.058 66.2478H316.058L330.458 104.248H330.658L345.258 66.2478H355.058L335.058 115.248Z" fill="white"/>
+            <path class="neverest-char" style="--char-i: 3" d="M381.598 116.848C374.398 116.848 368.465 114.381 363.798 109.448C359.131 104.514 356.798 98.2812 356.798 90.7478C356.798 83.2812 359.065 77.0812 363.598 72.1478C368.131 67.1478 373.931 64.6478 380.998 64.6478C388.265 64.6478 394.031 67.0145 398.298 71.7478C402.631 76.4145 404.798 82.9812 404.798 91.4478L404.698 92.4478H366.198C366.331 97.2478 367.931 101.115 370.998 104.048C374.065 106.981 377.731 108.448 381.998 108.448C387.865 108.448 392.465 105.515 395.798 99.6478L403.998 103.648C401.798 107.781 398.731 111.014 394.798 113.348C390.931 115.681 386.531 116.848 381.598 116.848ZM366.898 84.8478H394.998C394.731 81.4478 393.331 78.6478 390.798 76.4478C388.331 74.1812 384.998 73.0478 380.798 73.0478C377.331 73.0478 374.331 74.1145 371.798 76.2478C369.331 78.3812 367.698 81.2478 366.898 84.8478Z" fill="white"/>
+            <path class="neverest-char" style="--char-i: 4" d="M422.411 115.248H413.211V66.2478H422.011V74.2478H422.411C423.345 71.6478 425.245 69.4478 428.111 67.6478C431.045 65.7811 433.911 64.8478 436.711 64.8478C439.378 64.8478 441.645 65.2478 443.511 66.0478L440.711 74.9478C439.578 74.4811 437.778 74.2478 435.311 74.2478C431.845 74.2478 428.811 75.6478 426.211 78.4478C423.678 81.2478 422.411 84.5144 422.411 88.2478V115.248Z" fill="white"/>
+            <path class="neverest-char" style="--char-i: 5" d="M468.512 116.848C461.312 116.848 455.379 114.381 450.712 109.448C446.046 104.514 443.712 98.2812 443.712 90.7478C443.712 83.2812 445.979 77.0812 450.512 72.1478C455.046 67.1478 460.846 64.6478 467.912 64.6478C475.179 64.6478 480.946 67.0145 485.212 71.7478C489.546 76.4145 491.712 82.9812 491.712 91.4478L491.612 92.4478H453.112C453.246 97.2478 454.846 101.115 457.912 104.048C460.979 106.981 464.646 108.448 468.912 108.448C474.779 108.448 479.379 105.515 482.712 99.6478L490.912 103.648C488.712 107.781 485.646 111.014 481.712 113.348C477.846 115.681 473.446 116.848 468.512 116.848ZM453.812 84.8478H481.912C481.646 81.4478 480.246 78.6478 477.712 76.4478C475.246 74.1812 471.912 73.0478 467.712 73.0478C464.246 73.0478 461.246 74.1145 458.712 76.2478C456.246 78.3812 454.612 81.2478 453.812 84.8478Z" fill="white"/>
+            <path class="neverest-char" style="--char-i: 6" d="M538.114 101.648C538.114 105.915 536.247 109.514 532.514 112.448C528.78 115.381 524.08 116.848 518.414 116.848C513.48 116.848 509.147 115.581 505.414 113.048C501.68 110.448 499.014 107.048 497.414 102.848L505.614 99.3478C506.814 102.281 508.547 104.581 510.814 106.248C513.147 107.848 515.68 108.648 518.414 108.648C521.347 108.648 523.78 108.014 525.714 106.748C527.714 105.481 528.714 103.981 528.714 102.248C528.714 99.1145 526.314 96.8145 521.514 95.3478L513.114 93.2478C503.58 90.8478 498.814 86.2478 498.814 79.4478C498.814 74.9812 500.614 71.4145 504.214 68.7478C507.88 66.0145 512.547 64.6478 518.214 64.6478C522.547 64.6478 526.447 65.6812 529.914 67.7478C533.447 69.8145 535.914 72.5812 537.314 76.0478L529.114 79.4478C528.18 77.3812 526.647 75.7812 524.514 74.6478C522.447 73.4478 520.114 72.8478 517.514 72.8478C515.114 72.8478 512.947 73.4478 511.014 74.6478C509.147 75.8478 508.214 77.3145 508.214 79.0478C508.214 81.8478 510.847 83.8478 516.114 85.0478L523.514 86.9478C533.247 89.3478 538.114 94.2478 538.114 101.648Z" fill="white"/>
+            <path class="neverest-char" style="--char-i: 7" d="M565.033 116.048C561.033 116.048 557.7 114.814 555.033 112.348C552.433 109.881 551.1 106.448 551.033 102.048V74.6478H542.433V66.2478H551.033V51.2478H560.233V66.2478H572.233V74.6478H560.233V99.0478C560.233 102.314 560.867 104.548 562.133 105.748C563.4 106.881 564.833 107.448 566.433 107.448C567.167 107.448 567.867 107.381 568.533 107.248C569.267 107.048 569.933 106.814 570.533 106.548L573.433 114.748C571.033 115.614 568.233 116.048 565.033 116.048Z" fill="white"/>
+          </g>
+        </svg>
+      </span>
+      <p class="loader-status" data-i18n>Initializing photorealistic world...</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
